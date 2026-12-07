@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="FormatBack">
+  <title>FormatBack</title>
+  <path d="M16 36a7 7 0 0 1 7-7H45l8 9H97a7 7 0 0 1 7 7V88a7 7 0 0 1-7 7H23a7 7 0 0 1-7-7Z" fill="#D9CDB6" stroke="#C4B699" stroke-width="1.5"/>
+  <g transform="translate(0 -10) rotate(-7 60 48)">
+    <rect x="30" y="29" width="50" height="38" rx="3" fill="#FFFFFF" stroke="#D9CDB6" stroke-width="1.2"/>
+    <path d="M34 61L46 45L54 54L60 48L76 61Z" fill="#1E2A3A"/>
+    <circle cx="68" cy="39" r="4" fill="#E4572E"/>
+  </g>
+  <g transform="translate(0 -5) rotate(6 84 50)">
+    <rect x="58" y="34" width="34" height="30" rx="3" fill="#EDE6D8" stroke="#D2C6AE" stroke-width="1.2"/>
+    <path d="M63 42H86M63 48H82M63 54H86" stroke="#1E2A3A" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <path d="M12 56a7 7 0 0 1 7-7H101a7 7 0 0 1 7 7L104 91a7 7 0 0 1-7 6H23a7 7 0 0 1-7-6Z" fill="#1E2A3A"/>
+  <path d="M20 55H100" stroke="#33445A" stroke-width="1.4"/>
+  <path d="M61 62V84L45 73ZM79 62V84L63 73Z" fill="#E4572E"/>
+</svg>

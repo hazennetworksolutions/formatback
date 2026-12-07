@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="FormatBack">
+  <title>FormatBack</title>
+  <path d="M16 36a7 7 0 0 1 7-7H45l8 9H97a7 7 0 0 1 7 7V88a7 7 0 0 1-7 7H23a7 7 0 0 1-7-7Z" fill="#D9CDB6"/>
+  <rect x="30" y="24" width="52" height="30" rx="3" fill="#FFFDF8" stroke="#B9AA8B" stroke-width="3" transform="rotate(-7 60 48)"/>
+  <path d="M12 56a7 7 0 0 1 7-7H101a7 7 0 0 1 7 7L104 91a7 7 0 0 1-7 6H23a7 7 0 0 1-7-6Z" fill="#1E2A3A"/>
+  <path d="M61 60V86L43 73ZM81 60V86L63 73Z" fill="#E4572E"/>
+</svg>

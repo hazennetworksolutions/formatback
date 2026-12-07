@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="FormatBack">
+  <title>FormatBack</title>
+  <path d="M12 30a7 7 0 0 1 7-7H44l8 9H101a7 7 0 0 1 7 7V50H12Z" fill="#D9CDB6"/>
+  <path d="M8 52a8 8 0 0 1 8-8H104a8 8 0 0 1 8 8L108 96a8 8 0 0 1-8 8H20a8 8 0 0 1-8-8Z" fill="#1E2A3A"/>
+  <path d="M60 54V94L34 74ZM88 54V94L62 74Z" fill="#E4572E"/>
+</svg>

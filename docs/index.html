@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FormatBack: get your files back from a quick-formatted disk</title>
+<meta name="description" content="Free Windows app that recovers files from a quick-formatted NTFS disk with their original names, folders and dates. Read-only on the source disk. Open source, Apache 2.0.">
+<meta property="og:title" content="FormatBack">
+<meta property="og:description" content="Get your files back from a quick-formatted disk, with their names, folders and dates.">
+<meta property="og:image" content="img/social.png">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #F6F1E7; --panel: #FFFDF8; --panel2: #FBF7EF; --line: #E6DCC8; --text: #1E2A3A; --muted: #5E6672;
+    --accent: #E4572E; --accent-hover: #CC4722; --accent-bg: #FCEAE3; --ok: #2F7D4F; --ok-bg: #E5F1E8;
+    --warn: #8A5E00; --warn-bg: #FBF0D6; --bad: #B3261E; --bad-bg: #FBE4E1;
+    --mono: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 17px/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif; }
+  a { color: var(--accent-hover); }
+  code { font-family: var(--mono); font-size: .88em; background: var(--panel2); border: 1px solid var(--line);
+         border-radius: 5px; padding: .05em .35em; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  [data-l="tr"] .en, [data-l="en"] .tr { display: none !important; }
+
+  header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 20px 0; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+  .brand img { width: 40px; height: 40px; }
+  .brand b { font-size: 22px; letter-spacing: -.01em; }
+  .brand b span { color: var(--accent); }
+  nav.top { display: flex; align-items: center; gap: 18px; font-size: 15px; }
+  nav.top a { color: var(--muted); text-decoration: none; }
+  nav.top a:hover { color: var(--text); }
+  .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .lang button { border: 0; background: var(--panel); padding: 5px 11px; font: inherit; font-weight: 600;
+                 color: var(--muted); cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--text); color: #fff; }
+
+  .hero { padding: 40px 0 24px; text-align: center; }
+  .hero h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.12; letter-spacing: -.02em; margin: 0 auto 18px;
+             max-width: 820px; }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero p.lead { font-size: 20px; color: var(--muted); max-width: 720px; margin: 0 auto 28px; }
+  .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 13px 24px; border-radius: 10px; font-weight: 650; text-decoration: none;
+         border: 1px solid var(--line); background: var(--panel); color: var(--text); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.primary:hover { background: var(--accent-hover); }
+  .meta { margin-top: 14px; font-size: 14px; color: var(--muted); }
+  .shot { margin: 36px auto 0; max-width: 1000px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line);
+          box-shadow: 0 18px 50px rgba(30, 42, 58, .14); background: var(--panel); }
+  .shot img { display: block; width: 100%; height: auto; }
+
+  section { padding: 64px 0 8px; }
+  h2 { font-size: 32px; letter-spacing: -.015em; margin: 0 0 10px; }
+  h2 + p.sub { color: var(--muted); margin: 0 0 30px; max-width: 760px; }
+  h3 { font-size: 20px; margin: 0 0 8px; }
+
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; }
+  .card p { margin: 0; color: var(--muted); }
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+  .compare pre { margin: 8px 0 0; font: 14px/1.6 var(--mono); white-space: pre-wrap; word-break: break-all; }
+  .compare .bad { color: var(--bad); }
+  .compare .good { color: var(--ok); }
+
+  .step { display: grid; grid-template-columns: 340px 1fr; gap: 32px; align-items: center; padding: 26px 0;
+          border-top: 1px solid var(--line); }
+  .step:first-of-type { border-top: 0; }
+  .num { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+         background: var(--accent); color: #fff; font-weight: 700; margin-bottom: 10px; }
+  .step p { margin: 0 0 8px; color: var(--muted); }
+  .step .shot { margin: 0; box-shadow: 0 10px 30px rgba(30, 42, 58, .10); }
+  .note { background: var(--warn-bg); color: var(--warn); border-radius: 10px; padding: 10px 14px; font-size: 15px; }
+
+  table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line);
+          border-radius: 12px; overflow: hidden; font-size: 16px; }
+  th, td { text-align: left; padding: 11px 16px; border-top: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--panel2); font-size: 14px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+  tr:first-child th { border-top: 0; }
+  .pill { display: inline-block; font: 600 13px var(--mono); padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
+  .p-ok { background: var(--ok-bg); color: var(--ok); }
+  .p-warn { background: var(--warn-bg); color: var(--warn); }
+  .p-bad { background: var(--bad-bg); color: var(--bad); }
+  pre.tree { background: var(--text); color: #E8E2D4; border-radius: 12px; padding: 20px 22px; overflow-x: auto;
+             font: 14px/1.65 var(--mono); margin: 0; }
+  pre.tree b { color: #F3A07F; font-weight: 600; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+  ul.plain { margin: 0; padding-left: 20px; }
+  ul.plain li { margin: 6px 0; }
+  details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px;
+            margin-bottom: 10px; }
+  summary { font-weight: 650; cursor: pointer; }
+  details p { color: var(--muted); margin: 10px 0 0; }
+
+  footer { margin-top: 72px; padding: 30px 0 40px; border-top: 1px solid var(--line); color: var(--muted);
+           font-size: 15px; display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  footer a { color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .cards, .compare, .two { grid-template-columns: 1fr; }
+    .step { grid-template-columns: 1fr; gap: 16px; }
+    nav.top a.hide-s { display: none; }
+  }
+</style>
+</head>
+<body data-l="en">
+<div class="wrap">
+
+<header class="top">
+  <a class="brand" href="#"><img src="img/icon.svg" alt=""><b>Format<span>Back</span></b></a>
+  <nav class="top">
+    <a class="hide-s" href="#how"><span class="en">How to use</span><span class="tr">Nasıl kullanılır</span></a>
+    <a class="hide-s" href="#results"><span class="en">Results</span><span class="tr">Sonuçlar</span></a>
+    <a class="hide-s" href="#faq"><span class="en">FAQ</span><span class="tr">SSS</span></a>
+    <a href="https://github.com/hazennetworksolutions/formatback">GitHub</a>
+    <span class="lang" role="group" aria-label="Language">
+      <button type="button" data-set="en" aria-pressed="true">EN</button><button type="button" data-set="tr" aria-pressed="false">TR</button>
+    </span>
+  </nav>
+</header>
+
+<div class="hero">
+  <h1 class="en">Quick-formatted the wrong disk? <em>Get your files back</em>, with their names and folders.</h1>
+  <h1 class="tr">Yanlış diski mi hızlı formatladın? <em>Dosyalarını geri al</em>, adları ve klasörleriyle.</h1>
+  <p class="lead en">FormatBack is a free Windows app for NTFS disks that were quick-formatted, even if Windows was
+    installed on them afterwards. It rebuilds the old folder tree with the original file names and dates, and tells
+    you which files are intact.</p>
+  <p class="lead tr">FormatBack, hızlı formatlanmış NTFS diskler için ücretsiz bir Windows uygulaması. Üstüne Windows
+    kurulmuş olsa bile çalışır. Eski klasör ağacını dosyaların asıl adları ve tarihleriyle yeniden kurar ve hangi
+    dosyanın sağlam olduğunu söyler.</p>
+  <div class="cta">
+    <a class="btn primary" href="https://github.com/hazennetworksolutions/formatback/releases/latest">
+      <span class="en">Download for Windows</span><span class="tr">Windows için indir</span></a>
+    <a class="btn" href="#how"><span class="en">How it works</span><span class="tr">Nasıl çalışır</span></a>
+  </div>
+  <div class="meta en">Windows 11 · 64-bit · nothing to install · free and open source (Apache 2.0)</div>
+  <div class="meta tr">Windows 11 · 64 bit · kurulum yok · ücretsiz ve açık kaynak (Apache 2.0)</div>
+  <div class="shot"><img src="img/app-done.png" width="1600" height="1000"
+       alt="The FormatBack window after a finished recovery, with the disk list and the case card"></div>
+</div>
+
+<section>
+  <h2 class="en">Why your files are still there</h2>
+  <h2 class="tr">Dosyaların neden hâlâ orada</h2>
+  <p class="sub en">A quick format does not erase anything. It writes a new, empty file system at the start of the
+    disk. The old file records, folder indexes and file contents stay where they were until something writes over
+    them. FormatBack reads that old file system directly.</p>
+  <p class="sub tr">Hızlı format hiçbir şeyi silmez. Diskin başına yeni, boş bir dosya sistemi yazar. Eski dosya
+    kayıtları, klasör dizinleri ve dosyaların içeriği, üstüne bir şey yazılana kadar yerinde durur. FormatBack o eski
+    dosya sistemini doğrudan okur.</p>
+  <div class="compare">
+    <div class="card">
+      <h3 class="en">Typical recovery tools</h3><h3 class="tr">Sıradan kurtarma programları</h3>
+      <p class="en">Search the disk for known file types and save what they find under numbers.</p>
+      <p class="tr">Diskte bilinen dosya türlerini arar, bulduklarını numarayla kaydeder.</p>
+      <pre class="bad">recup_dir.1/f12345.jpg
+recup_dir.1/f12346.jpg
+recup_dir.1/f12347.mov</pre>
+    </div>
+    <div class="card">
+      <h3>FormatBack</h3>
+      <p class="en">Rebuilds the old folders. Names, dates and the folder each file was in come back.</p>
+      <p class="tr">Eski klasörleri yeniden kurar. Adlar, tarihler ve dosyanın durduğu klasör geri gelir.</p>
+      <pre class="good">Users/Alex/Pictures/2014 Holiday/IMG_0412.JPG
+Users/Alex/Documents/Thesis/chapter2.docx
+Users/Alex/Videos/Birthday.mp4</pre>
+    </div>
+  </div>
+  <div class="cards" style="margin-top:18px">
+    <div class="card">
+      <h3 class="en">Read-only on your disk</h3><h3 class="tr">Diskine sadece okur</h3>
+      <p class="en">The disk to recover is opened for reading only, copied once into an image, and all work happens
+        on the copy. Windows is stopped from opening new disks while FormatBack runs.</p>
+      <p class="tr">Kurtarılacak disk sadece okunmak için açılır, bir kez imaja kopyalanır ve bütün iş kopyada
+        yapılır. FormatBack açıkken Windows'un yeni diskleri açması engellenir.</p>
+    </div>
+    <div class="card">
+      <h3 class="en">Every file checked</h3><h3 class="tr">Her dosya kontrol edilir</h3>
+      <p class="en">Each file gets a status: intact, damaged or overwritten. Photos, videos, documents and archives
+        are also checked inside, so a broken file is not marked as good.</p>
+      <p class="tr">Her dosyaya bir durum verilir: sağlam, bozuk ya da üzerine yazılmış. Fotoğraf, video, belge ve
+        arşivlerin içi de kontrol edilir; bozuk bir dosyaya sağlam denmez.</p>
+    </div>
+    <div class="card">
+      <h3 class="en">You confirm every change</h3><h3 class="tr">Her değişikliği sen onaylarsın</h3>
+      <p class="en">Steps that change a disk show what will happen and ask you to type a word first. Disks are
+        identified by serial number, never by their number alone.</p>
+      <p class="tr">Bir diski değiştiren adımlar önce ne olacağını gösterir ve bir kelime yazmanı ister. Diskler
+        sıra numarasıyla değil, seri numarasıyla tanınır.</p>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <h2 class="en">How to use it</h2><h2 class="tr">Nasıl kullanılır</h2>
+  <p class="sub en">You need the disk to recover, and an empty place for its image and the results: about twice
+    the size of that disk. The whole job takes a few hours for a 1 TB disk and can be stopped and continued.</p>
+  <p class="sub tr">Gerekenler: kurtarılacak disk ve onun imajıyla sonuçları için boş bir yer, yaklaşık o diskin iki
+    katı. 1 TB'lık bir disk için iş birkaç saat sürer; durdurulup kaldığı yerden devam edilebilir.</p>
+
+  <div class="step">
+    <div>
+      <span class="num">1</span>
+      <h3 class="en">Download and open</h3><h3 class="tr">İndir ve aç</h3>
+      <p class="en">Download <code>FormatBack-&lt;version&gt;-windows.zip</code>, unzip it (for example to
+        <code>C:\FormatBack</code>) and double-click <code>windows\FormatBack.bat</code>. Allow the administrator
+        prompt. Python is included; nothing else is installed.</p>
+      <p class="tr"><code>FormatBack-&lt;version&gt;-windows.zip</code> dosyasını indir, örneğin
+        <code>C:\FormatBack</code> klasörüne aç ve <code>windows\FormatBack.bat</code> dosyasına çift tıkla. Yönetici
+        iznine evet de. Python içinde geliyor, başka bir şey kurulmaz.</p>
+      <p class="note en">Do not plug in the disk to recover yet.</p>
+      <p class="note tr">Kurtarılacak diski henüz takma.</p>
+    </div>
+    <div class="shot"><img src="img/app-start.png" width="1600" height="1000" alt="The first screen: protection comes first"></div>
+  </div>
+
+  <div class="step">
+    <div>
+      <span class="num">2</span>
+      <h3 class="en">Turn on protection</h3><h3 class="tr">Korumayı aç</h3>
+      <p class="en">From now on Windows does not open new disks. Any disk you plug in stays offline and read-only,
+        so nothing (not even Windows) writes to the disk you want to save.</p>
+      <p class="tr">Bundan sonra Windows yeni diskleri açmaz. Taktığın her disk çevrimdışı ve salt-okunur kalır;
+        kurtarmak istediğin diske Windows dahil hiçbir şey yazmaz.</p>
+    </div>
+    <div><p class="en">Type <code>PROTECT</code> to confirm. You do this once; protection stays on until you turn it
+        off.</p><p class="tr">Onaylamak için <code>PROTECT</code> yaz. Bunu bir kez yaparsın; koruma sen kapatana kadar
+        açık kalır.</p></div>
+  </div>
+
+  <div class="step">
+    <div>
+      <span class="num">3</span>
+      <h3 class="en">Prepare the target</h3><h3 class="tr">Hedefi hazırla</h3>
+      <p class="en">Pick one or more empty disks for the image and the results. FormatBack can join several into one
+        drive. Everything on them is erased, so the screen lists each disk and asks you to type <code>TARGET</code>.</p>
+      <p class="tr">İmaj ve sonuçlar için bir ya da birkaç boş disk seç. FormatBack birkaçını tek sürücüde
+        birleştirebilir. Üzerlerindeki her şey silinir; bu yüzden ekran her diski listeler ve <code>TARGET</code>
+        yazmanı ister.</p>
+    </div>
+    <div class="shot"><img src="img/confirm-target.png" width="1600" height="1000"
+         alt="The confirmation screen for preparing the target"></div>
+  </div>
+
+  <div class="step">
+    <div>
+      <span class="num">4</span>
+      <h3 class="en">Recover a disk</h3><h3 class="tr">Diski kurtar</h3>
+      <p class="en">Press <b>Recover a disk</b> and plug the disk in when asked. FormatBack recognises it by serial
+        number, checks its health, takes a quick look at what is on it, copies it into an image and recovers the
+        files from the image.</p>
+      <p class="tr"><b>Disk kurtar</b>'a bas ve istendiğinde diski tak. FormatBack diski seri numarasından tanır,
+        sağlığına bakar, içinde ne olduğuna hızlıca göz atar, imajını alır ve dosyaları imajdan kurtarır.</p>
+      <p class="en">If the disk shows signs of failing, FormatBack stops and asks before reading it for hours.</p>
+      <p class="tr">Disk bozulma belirtisi gösterirse FormatBack saatlerce okumadan önce durup sorar.</p>
+    </div>
+    <div class="shot"><img src="img/confirm-image.png" width="1600" height="1000"
+         alt="The confirmation before imaging: source, target and the space needed"></div>
+  </div>
+
+  <div class="step">
+    <div>
+      <span class="num">5</span>
+      <h3 class="en">Open the report</h3><h3 class="tr">Raporu aç</h3>
+      <p class="en">The disk's card has <b>Open report</b>. It shows how many files came back intact, what was
+        overwritten and why. Your files are in the <code>RECOVERED</code> folder; photos, videos, music and documents
+        are also gathered by year in <code>SELECTED</code>.</p>
+      <p class="tr">Diskin kartında <b>Raporu aç</b> var. Kaç dosyanın sağlam döndüğünü, neyin üzerine yazıldığını
+        ve nedenini gösterir. Dosyaların <code>RECOVERED</code> klasöründe; fotoğraf, video, müzik ve belgeler ayrıca
+        yıllara göre <code>SELECTED</code> klasöründe toplanır.</p>
+      <p class="note en">Copy what you need to another drive. The target holds the only copy.</p>
+      <p class="note tr">İhtiyacın olanı başka bir sürücüye kopyala. Hedefteki tek kopya.</p>
+    </div>
+    <div class="shot"><img src="img/report.png" width="1600" height="1075" alt="The recovery report"></div>
+  </div>
+</section>
+
+<section id="results">
+  <h2 class="en">What you get</h2><h2 class="tr">Ne elde edersin</h2>
+  <div class="two">
+<pre class="tree">DISK01/
+  disk.img            <span class="en">the image of the disk</span><span class="tr">diskin imajı</span>
+  RECOVERED/
+    <b>REPORT.html</b>       <span class="en">start here</span><span class="tr">buradan başla</span>
+    VOL1_old/         <span class="en">the old folders, names, dates</span><span class="tr">eski klasörler, adlar, tarihler</span>
+      $ORPHANS/       <span class="en">parent folder unknown</span><span class="tr">üst klasörü bilinmeyenler</span>
+    CARVED/           <span class="en">found by content, no names</span><span class="tr">içerikten bulunan, adsız</span>
+    SELECTED/         <span class="en">personal files by year</span><span class="tr">yıllara göre kişisel dosyalar</span>
+    validation.csv    <span class="en">the check of every file</span><span class="tr">her dosyanın kontrolü</span></pre>
+    <table>
+      <tr><th><span class="en">Status</span><span class="tr">Durum</span></th>
+          <th><span class="en">Meaning</span><span class="tr">Anlamı</span></th></tr>
+      <tr><td><span class="pill p-ok">OK</span></td>
+          <td><span class="en">Read in full, nothing wrote over it, structure intact.</span>
+              <span class="tr">Tamamen okundu, üzerine yazılmadı, yapısı sağlam.</span></td></tr>
+      <tr><td><span class="pill p-warn">SUSPECT</span></td>
+          <td><span class="en">Might be wrong. Open it and look.</span>
+              <span class="tr">Yanlış olabilir. Açıp bak.</span></td></tr>
+      <tr><td><span class="pill p-bad">PARTIAL</span> <span class="pill p-bad">OVERWRITTEN</span></td>
+          <td><span class="en">New data was written over part or all of it.</span>
+              <span class="tr">Bir kısmının ya da tamamının üzerine yeni veri yazılmış.</span></td></tr>
+      <tr><td><span class="pill p-bad">ZEROED</span></td>
+          <td><span class="en">The area is all zeros (SSD TRIM or a full format). It cannot come back.</span>
+              <span class="tr">Alan tamamen sıfır (SSD TRIM ya da tam format). Geri gelmez.</span></td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2 class="en">Selling an old disk? Erase it properly</h2>
+  <h2 class="tr">Eski bir diski mi satacaksın? Düzgünce sil</h2>
+  <div class="step" style="border:0">
+    <div>
+      <p class="en"><b>Erase a disk</b> writes zeros over every sector and reads the whole disk back to prove it,
+        then writes a report you can show the buyer (with a copy that hides the serial). NVMe drives can also use
+        their own Sanitize command (experimental).</p>
+      <p class="tr"><b>Disk sil</b> her sektörün üzerine sıfır yazar, kanıt için bütün diski geri okur ve alıcıya
+        gösterebileceğin bir rapor yazar (seri numarasını gizleyen bir kopyasıyla). NVMe disklerde diskin kendi
+        Sanitize komutu da kullanılabilir (deneysel).</p>
+      <p class="en">The system disk is never offered. The word to type ends with the last four characters of that
+        disk's serial number, so it cannot be confirmed for the wrong disk by accident.</p>
+      <p class="tr">Sistem diski asla listede çıkmaz. Yazılacak kelime o diskin seri numarasının son dört
+        karakteriyle biter; yanlış disk için kazara onay verilemez.</p>
+    </div>
+    <div class="shot"><img src="img/confirm-erase.png" width="1600" height="1000" alt="The erase confirmation"></div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2 class="en">Questions</h2><h2 class="tr">Sorular</h2>
+  <div class="en">
+    <details><summary>Can it make things worse?</summary>
+      <p>The disk to recover is only read, once, and Windows is kept from opening it. All analysis runs on the
+        image. The steps that write (preparing the target, erasing, giving a disk back to Windows) only touch disks
+        you confirm by typing a word, and never the system disk.</p></details>
+    <details><summary>Does it work on SSDs?</summary>
+      <p>Usually not. When Windows formats an SSD it normally tells the drive the space is free (TRIM), and the drive
+        then returns zeros. FormatBack reports those files as <code>ZEROED</code>. It works best on hard disks and
+        on external disks that do not pass TRIM.</p></details>
+    <details><summary>What about a full format, FAT32 or BitLocker?</summary>
+      <p>A full format on Windows Vista and later writes zeros everywhere; nothing can come back. FAT32 and exFAT
+        are only carved (files without names). BitLocker volumes cannot be read without the key.</p></details>
+    <details><summary>How much space do I need?</summary>
+      <p>About twice the size of the disk to recover: one copy for the image and room for the recovered files.
+        The app shows the numbers before it starts.</p></details>
+    <details><summary>Which Windows versions?</summary>
+      <p>Used on Windows 11, 64-bit. Windows 10 should work but has not been tested. It needs administrator rights
+        and Microsoft Edge (part of Windows).</p></details>
+    <details><summary>Does anything leave my PC?</summary>
+      <p>No. The app window is a local page served only to your own PC, protected by a random key. There is no
+        account, no telemetry and no update check.</p></details>
+    <details><summary>Can I find more files without names?</summary>
+      <p>Yes. If you put PhotoRec (free, from cgsecurity.org) in <code>windows\photorec\</code>, FormatBack also
+        carves the free space and checks what it finds.</p></details>
+  </div>
+  <div class="tr">
+    <details><summary>Durumu kötüleştirebilir mi?</summary>
+      <p>Kurtarılacak disk sadece bir kez okunur ve Windows'un onu açması engellenir. Bütün inceleme imaj üzerinde
+        yapılır. Yazan adımlar (hedefi hazırlama, silme, diski Windows'a geri verme) sadece kelime yazarak onayladığın
+        disklere dokunur, sistem diskine asla.</p></details>
+    <details><summary>SSD'de çalışır mı?</summary>
+      <p>Genelde hayır. Windows bir SSD'yi formatlarken diske alanın boş olduğunu bildirir (TRIM) ve disk o alanı
+        sıfır olarak döndürür. FormatBack bu dosyaları <code>ZEROED</code> diye gösterir. En iyi sonuç sabit disklerde
+        ve TRIM iletmeyen harici disklerde alınır.</p></details>
+    <details><summary>Tam format, FAT32 ya da BitLocker?</summary>
+      <p>Windows Vista ve sonrasında tam format her yere sıfır yazar, hiçbir şey geri gelmez. FAT32 ve exFAT'ta
+        sadece kazıma yapılır (adsız dosyalar). BitLocker birimleri anahtar olmadan okunamaz.</p></details>
+    <details><summary>Ne kadar yer gerekir?</summary>
+      <p>Kurtarılacak diskin yaklaşık iki katı: bir kopya imaj için, gerisi kurtarılan dosyalar için. Uygulama
+        başlamadan önce rakamları gösterir.</p></details>
+    <details><summary>Hangi Windows sürümleri?</summary>
+      <p>Windows 11, 64 bit üzerinde kullanıldı. Windows 10'da çalışması beklenir ama denenmedi. Yönetici izni ve
+        Microsoft Edge (Windows'la gelir) gerekir.</p></details>
+    <details><summary>Bilgisayarımdan dışarı bir şey gider mi?</summary>
+      <p>Hayır. Uygulama penceresi sadece kendi bilgisayarına sunulan, rastgele bir anahtarla korunan yerel bir
+        sayfa. Hesap, kullanım verisi toplama ya da güncelleme kontrolü yok.</p></details>
+    <details><summary>Adsız dosyaları da bulabilir miyim?</summary>
+      <p>Evet. PhotoRec'i (ücretsiz, cgsecurity.org) <code>windows\photorec\</code> klasörüne koyarsan FormatBack boş
+        alanda kazıma da yapar ve bulduklarını kontrol eder.</p></details>
+  </div>
+</section>
+
+<footer>
+  <div>FormatBack · <span class="en">by</span> Hazen Network Solutions<span class="tr"> tarafından</span> ·
+    <a href="https://github.com/hazennetworksolutions/formatback/blob/main/LICENSE">Apache 2.0</a></div>
+  <div><a href="https://github.com/hazennetworksolutions/formatback"><span class="en">Source code</span><span class="tr">Kaynak kod</span></a> ·
+    <a href="https://github.com/hazennetworksolutions/formatback/releases"><span class="en">Releases</span><span class="tr">Sürümler</span></a> ·
+    <a href="https://github.com/hazennetworksolutions/formatback/blob/main/SECURITY.md"><span class="en">Report a problem</span><span class="tr">Sorun bildir</span></a></div>
+</footer>
+
+</div>
+<script>
+  (function () {
+    var b = document.body, saved = null;
+    try { saved = localStorage.getItem("fb-lang"); } catch (e) {}
+    var q = new URLSearchParams(location.search).get("lang");
+    var l = q || saved || ((navigator.language || "").toLowerCase().indexOf("tr") === 0 ? "tr" : "en");
+    function set(x) {
+      b.setAttribute("data-l", x);
+      document.documentElement.lang = x;
+      document.querySelectorAll(".lang button").forEach(function (k) {
+        k.setAttribute("aria-pressed", String(k.getAttribute("data-set") === x)); });
+      try { localStorage.setItem("fb-lang", x); } catch (e) {}
+    }
+    set(l === "tr" ? "tr" : "en");
+    document.querySelectorAll(".lang button").forEach(function (k) {
+      k.addEventListener("click", function () { set(k.getAttribute("data-set")); }); });
+  })();
+</script>
+</body>
+</html>

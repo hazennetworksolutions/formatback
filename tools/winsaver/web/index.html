@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--TOKEN-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FormatBack</title>
+<link rel="icon" href="/static/favicon.png">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<div class="offline" id="offline" role="alert" hidden></div>
+<header class="top">
+  <div class="brand">
+    <img src="/static/mark.svg" alt="" class="mark">
+    <div class="product">
+      <div class="name"><img src="/static/wordmark.png" alt="FormatBack" class="wordmark"><em class="ver" id="ver"></em></div>
+      <div class="by">by Hazen Network Solutions</div>
+    </div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="lang" role="group" aria-label="Language">
+    <button data-lang="en" id="lang-en">EN</button><button data-lang="tr" id="lang-tr">TR</button>
+  </div>
+</header>
+
+<main class="grid">
+  <section class="steps card" aria-labelledby="steps-h">
+    <div class="now" id="now" role="status" aria-live="polite"></div>
+    <h2 id="steps-h" data-i="setup_h"></h2>
+    <ol id="steps" class="steplist"></ol>
+    <h2 class="sect" data-i="cases_h"></h2>
+    <div class="newdisk">
+      <button class="btn primary big" id="newdisk" data-act="newdisk"></button>
+      <div class="why" id="newdisk-why" hidden></div>
+    </div>
+    <div id="cases" class="cases"></div>
+    <h2 class="sect" data-i="erase_h"></h2>
+    <div class="erasebox" id="erasebox"></div>
+    <details class="tools">
+      <summary data-i="tools"></summary>
+      <div class="toolbtns" id="tools"></div>
+    </details>
+  </section>
+
+  <section class="right">
+    <div class="card task" id="taskcard" hidden>
+      <div class="taskhead">
+        <div>
+          <div class="tasktitle" id="tasktitle"></div>
+          <ol class="phases" id="phases" hidden></ol>
+          <div class="taskmeta" id="taskmeta"></div>
+        </div>
+        <button class="btn danger ghost" id="stopbtn" data-i="stop"></button>
+      </div>
+      <div class="bar"><div class="fill" id="barfill"></div></div>
+      <div class="bartext" id="bartext"></div>
+      <div class="result" id="result" hidden></div>
+    </div>
+
+    <div class="card disks">
+      <div class="cardhead">
+        <h2 data-i="disks"></h2>
+        <button class="btn ghost small" id="refreshbtn" data-i="refresh"></button>
+      </div>
+      <div class="tablewrap">
+        <table>
+          <thead><tr>
+            <th>#</th><th data-i="col_disk"></th><th data-i="col_serial"></th><th data-i="col_bus"></th>
+            <th class="num" data-i="col_size"></th><th data-i="col_drives"></th><th data-i="col_state"></th><th data-i="col_role"></th>
+          </tr></thead>
+          <tbody id="disks"></tbody>
+        </table>
+      </div>
+      <div class="legend" id="legend"></div>
+    </div>
+
+    <div class="card log">
+      <div class="cardhead">
+        <h2 data-i="log"></h2>
+        <div class="loghead-btns">
+          <label class="check"><input type="checkbox" id="follow" checked> <span data-i="follow"></span></label>
+          <button class="btn ghost small" id="logsbtn" data-i="open_logs"></button>
+        </div>
+      </div>
+      <div class="logbox" id="log" tabindex="0" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="modal" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="qtitle">
+    <div class="qstage" id="qstage" hidden></div>
+    <h3 id="qtitle"></h3>
+    <div class="qtext" id="qtext"></div>
+    <div id="qbody"></div>
+    <div class="qbtns">
+      <button class="btn ghost" id="qcancel" data-i="cancel"></button>
+      <button class="btn primary" id="qok"></button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="resmodal" hidden>
+  <div class="dialog wide" role="dialog" aria-modal="true" aria-labelledby="restitle">
+    <div class="reshead"><h3 id="restitle"></h3><button class="btn ghost small" id="resclose" data-i="close"></button></div>
+    <div id="resbody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

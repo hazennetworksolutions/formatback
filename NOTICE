@@ -1,0 +1,16 @@
+FormatBack
+Copyright 2026 Hazen Network Solutions
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The source code of FormatBack contains no third-party code.
+
+The Windows download (FormatBack-<version>-windows.zip) also contains the official embeddable Python
+distribution in windows\python\, unchanged except for its search-path file. Python is copyright the Python
+Software Foundation and is licensed under the PSF License Agreement; see windows\python\LICENSE.txt.
+
+When PhotoRec (by CGSecurity, licensed under the GNU GPL v2 or later)
+is installed by the user, FormatBack runs it as a separate program; PhotoRec is not part of this product.
+
+The FormatBack wordmark images are set in Space Grotesk by Florian Karsten (SIL Open Font License 1.1).
+No font files are included.

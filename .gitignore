@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+
+# Generated test disks (tests/build_synthetic.py writes them)
+tools/tests/fixtures/*.img
+tools/tests/fixtures/*_truth.json
+
+# Runtime state, logs and downloaded tools on the PC
+windows/state/
+windows/durum/
+windows/photorec/
+
+# Release builds (tools/build_release.py) and the bundled Python
+dist/
+windows/python/
