@@ -25,9 +25,8 @@ Users/Alex/Pictures/2014 Tatil/IMG_0412.JPG     çekim 2014-07-19, değiştirme 
 
 Ayrıca her dosya için içeriğin sağlam olup olmadığını da söyler.
 
-**Durum:** Sadece Windows için. Windows 11'de kullanıldı; Windows 10'da çalışması beklenir ama denenmedi. Gerçek
-bir 1 TB sabit diskte (yeniden bölümlenmiş ve kısmen üzerine yazılmış) ve içeriği bilinen, hızlı formatlanmışlar
-da dahil yapay NTFS disklerden oluşan bir test setiyle denendi. Güvenli silmedeki NVMe Sanitize deneyseldir.
+**Durum:** Windows 11 için. Gerçek bir 1 TB sabit diskte (yeniden bölümlenmiş ve kısmen üzerine yazılmış) ve
+içeriği bilinen, hızlı formatlanmışlar da dahil yapay NTFS disklerden oluşan bir test setiyle denendi.
 
 ## Ne geri gelir
 
@@ -63,7 +62,7 @@ Sistem diski (C:) hiçbir işlem için gösterilmez.
 
 ## Gerekenler
 
-- Windows 11 (Windows 10 denenmedi), 64 bit, yönetici izni.
+- Windows 11, 64 bit, yönetici izni.
 - Bir şey kurmak gerekmez: indirilen dosyada Python'un kendi kopyası var. Kaynak koddan çalıştırmak istersen
   [Python 3.11 ya da üstü](https://www.python.org/downloads/windows/) kur; FormatBack sadece onun standart
   kütüphanesini kullanır.

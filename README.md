@@ -24,9 +24,8 @@ Users/Alex/Pictures/2014 Holiday/IMG_0412.JPG     taken 2014-07-19, modified 201
 
 instead of a pile of numbered files. It also tells you, file by file, whether the content is intact.
 
-**Status:** Windows only. Used on Windows 11; Windows 10 should work but has not been tested. Tested on a real
-1 TB hard disk (repartitioned and partly overwritten) and by a test suite of synthetic NTFS disks with known
-contents, including quick-formatted ones. NVMe Sanitize in secure erase is experimental.
+**Status:** For Windows 11. Tested on a real 1 TB hard disk (repartitioned and partly overwritten) and by a test
+suite of synthetic NTFS disks with known contents, including quick-formatted ones.
 
 ## What you get
 
@@ -90,7 +89,7 @@ Details: [tools/DESIGN.md](tools/DESIGN.md).
 
 ## Requirements
 
-- Windows 11 (Windows 10 untested), 64-bit, with administrator rights.
+- Windows 11, 64-bit, with administrator rights.
 - Nothing to install: the download includes its own copy of Python. To run from the source code instead, install
   [Python 3.11 or newer](https://www.python.org/downloads/windows/); FormatBack uses only its standard library.
 - Microsoft Edge (comes with Windows). The app window is a local page; nothing leaves your PC.
